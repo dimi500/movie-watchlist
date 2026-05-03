@@ -1,5 +1,5 @@
 export const environment: { production: boolean; apiUrl: string; socketUrl: string } = {
-  production: false,
-  apiUrl: 'http://localhost:5000/api',
-  socketUrl: 'http://localhost:5000'
+  production: true,
+  apiUrl: 'https://movie-watchlist-backend-hx6c.onrender.com/api',
+  socketUrl: 'https://movie-watchlist-backend-hx6c.onrender.com'
 };
