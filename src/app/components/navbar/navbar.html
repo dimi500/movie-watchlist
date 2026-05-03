@@ -1,0 +1,14 @@
+<nav>
+  <a routerLink="/movies">🎬 Movie Watchlist</a>
+  <div>
+    <a routerLink="/movies">Movies</a>
+    <ng-container *ngIf="isLoggedIn">
+      <a routerLink="/movies/new">Add Movie</a>
+      <button (click)="logout()">Logout</button>
+    </ng-container>
+    <ng-container *ngIf="!isLoggedIn">
+      <a routerLink="/login">Login</a>
+      <a routerLink="/signup">Signup</a>
+    </ng-container>
+  </div>
+</nav>

@@ -1,0 +1,19 @@
+<div class="container">
+  <div class="header">
+    <h2>🎬 All Movies</h2>
+    <a *ngIf="isLoggedIn" routerLink="/movies/new" class="btn">+ Add Movie</a>
+  </div>
+  <div class="movies-grid">
+    <div *ngFor="let movie of movies" class="movie-card">
+      <img *ngIf="movie.posterUrl" [src]="movie.posterUrl" alt="{{ movie.title }}" />
+      <h3>{{ movie.title }}</h3>
+      <p>{{ movie.genre }} | {{ movie.releaseYear }}</p>
+      <p>⭐ {{ movie.rating }}/10</p>
+      <div class="actions">
+        <a [routerLink]="['/movies', movie._id]" class="btn">View</a>
+        <a *ngIf="isLoggedIn" [routerLink]="['/movies', movie._id, 'edit']" class="btn">Edit</a>
+        <button *ngIf="isLoggedIn" (click)="deleteMovie(movie._id)" class="btn-delete">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>

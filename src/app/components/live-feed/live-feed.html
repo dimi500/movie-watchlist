@@ -1,0 +1,7 @@
+<div class="live-feed">
+  <h3>🔴 Live Activity</h3>
+  <p *ngIf="events.length === 0">No activity yet...</p>
+  <ul>
+    <li *ngFor="let event of events">{{ event }}</li>
+  </ul>
+</div>

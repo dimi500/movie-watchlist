@@ -1,0 +1,12 @@
+<div class="container">
+  <h2>{{ isEdit ? 'Edit Movie' : 'Add New Movie' }}</h2>
+  <form (ngSubmit)="onSubmit()">
+    <input type="text" [(ngModel)]="movie.title" name="title" placeholder="Title" required />
+    <textarea [(ngModel)]="movie.description" name="description" placeholder="Description" required></textarea>
+    <input type="text" [(ngModel)]="movie.genre" name="genre" placeholder="Genre" required />
+    <input type="number" [(ngModel)]="movie.releaseYear" name="releaseYear" placeholder="Release Year" required />
+    <input type="text" [(ngModel)]="movie.posterUrl" name="posterUrl" placeholder="Poster URL (optional)" />
+    <input type="number" [(ngModel)]="movie.rating" name="rating" placeholder="Rating (1-10)" min="1" max="10" />
+    <button type="submit">{{ isEdit ? 'Update Movie' : 'Add Movie' }}</button>
+  </form>
+</div>
